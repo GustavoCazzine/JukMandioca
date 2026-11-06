@@ -106,7 +106,7 @@ JSONLD = {
          'contactPoint': {'@type': 'ContactPoint', 'telephone': '+55-19-99602-7307', 'contactType': 'sales', 'areaServed': 'BR-SP', 'availableLanguage': 'Portuguese'}},
         {'@type': 'LocalBusiness', '@id': SITE + '/#business', 'name': 'Grupo LGvans do Brasil', 'image': SITE + '/assets/img/og-cover.jpg',
          'url': SITE + '/', 'telephone': '+55-19-99602-7307', 'priceRange': '$$',
-         'address': {'@type': 'PostalAddress', 'addressLocality': 'Rio das Pedras', 'addressRegion': 'SP', 'addressCountry': 'BR'},
+         'address': {'@type': 'PostalAddress', 'addressLocality': 'Piracicaba', 'addressRegion': 'SP', 'addressCountry': 'BR'},
          'areaServed': [{'@type': 'State', 'name': 'São Paulo'}, {'@type': 'City', 'name': 'Piracicaba'}],
          'openingHoursSpecification': {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '07:00', 'closes': '17:00'},
          'parentOrganization': {'@id': SITE + '/#org'},

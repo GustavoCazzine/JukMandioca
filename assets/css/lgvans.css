@@ -206,3 +206,9 @@ img { height: auto; }
   .whatsapp-float { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .hs-slide { transition: none; } .pf-card:hover .pf-media img { transform: none; } }
+.ativo-gains { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.ativo-gains li { display: inline-flex; align-items: center; gap: .5rem; font: 700 1.05rem/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--color-white); border: 1.5px solid var(--accent); padding: .55rem .9rem; border-radius: 999px; }
+.ativo-gains li::before { content: '✓'; color: var(--accent); font-weight: 800; }
+.ativo-steps li { align-content: start; padding: 1.6rem 1.3rem; }
+.ativo-steps li::before { font-size: 2.8rem; }
+.ativo-steps b { font-size: 1.45rem; }

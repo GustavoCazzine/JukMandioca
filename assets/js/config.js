@@ -4,7 +4,7 @@ export const EMPRESA = {
   telefone: '5519996027307',
   email: '',
   cnpj: '06.971.892/0001-54',
-  endereco: 'Rio das Pedras – SP · Região de Piracicaba',
+  endereco: 'Região de Piracicaba – SP',
   horario: 'Atendimento das 7h às 17h',
 };
 
