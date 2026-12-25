@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
 
+# Assistentes de IA e buscadores que leem o conteúdo para recomendar empresas
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Resumo da empresa para IA: /llms.txt
+
 Sitemap: https://juk-mandioca.vercel.app/sitemap.xml

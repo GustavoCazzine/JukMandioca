@@ -32,7 +32,7 @@ def webp_variants(path):
 
 photos = {}
 for p in sorted(glob.glob(IMG + 'lg-*.jpg') + glob.glob(IMG + 'ai-*.jpg')):
-    photos[p] = webp_variants(p)
+    photos[p.replace('\\', '/')] = webp_variants(p)
 
 logos = {}
 for p in (IMG + 'logo-lgvans.png', IMG + 'logo-lgvans-branco.png'):
@@ -78,8 +78,11 @@ def bg_webp(m):
 css = re.sub(r"url\('\.\./img/((?:lg|ai)-[\w-]+)\.jpg'\)", bg_webp, css)
 open('assets/css/site.min.css', 'w').write(rcssmin.cssmin(css))
 
-subprocess.run(['/tmp/claude-0/node_modules/.bin/esbuild', 'assets/js/main.js', '--bundle', '--minify', '--format=iife',
-                '--target=es2018', '--outfile=assets/js/site.min.js', '--log-level=warning'], check=True)
+try:
+    subprocess.run(['npx', '--no-install', 'esbuild', 'assets/js/main.js', '--bundle', '--minify', '--format=iife',
+                    '--target=es2018', '--outfile=assets/js/site.min.js', '--log-level=warning'], check=True)
+except (FileNotFoundError, subprocess.CalledProcessError):
+    print('aviso: esbuild indisponível; site.min.js mantido como está')
 
 def img_tag(m):
     tag = m.group(0)
@@ -106,7 +109,7 @@ JSONLD = {
          'contactPoint': {'@type': 'ContactPoint', 'telephone': '+55-19-99602-7307', 'contactType': 'sales', 'areaServed': 'BR-SP', 'availableLanguage': 'Portuguese'}},
         {'@type': 'LocalBusiness', '@id': SITE + '/#business', 'name': 'Grupo LGvans do Brasil', 'image': SITE + '/assets/img/og-cover.jpg',
          'url': SITE + '/', 'telephone': '+55-19-99602-7307', 'priceRange': '$$',
-         'address': {'@type': 'PostalAddress', 'addressLocality': 'Piracicaba', 'addressRegion': 'SP', 'addressCountry': 'BR'},
+         'address': {'@type': 'PostalAddress', 'addressLocality': 'Rio das Pedras', 'addressRegion': 'SP', 'addressCountry': 'BR'},
          'areaServed': [{'@type': 'State', 'name': 'São Paulo'}, {'@type': 'City', 'name': 'Piracicaba'}],
          'openingHoursSpecification': {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '07:00', 'closes': '17:00'},
          'parentOrganization': {'@id': SITE + '/#org'},
@@ -150,7 +153,8 @@ for page in glob.glob('*.html'):
     h = re.sub(r'\n\s*<link rel="apple-touch-icon"[^>]*>(?=\n\s*<link rel="apple-touch-icon")', '', h)
     h = re.sub(r'<img [^>]*>', img_tag, h)
     for p, base in logos.items():
-        h = re.sub(rf'<img src="(?:{re.escape(p)}|{IMG}{base}-\d+\.webp)"([^>]*?)(?: srcset="[^"]*")?( alt=)', rf'<img src="{IMG}{base}-300.webp" srcset="{IMG}{base}-300.webp 300w, {IMG}{base}-600.webp 600w" sizes="150px"\1\2', h)
+        h = re.sub(rf'(<img src="(?:{re.escape(p)}|{IMG}{base}-\d+\.webp)"[^>]*?)(?:\s(?:srcset|sizes)="[^"]*")+', r'\1', h)
+        h = re.sub(rf'<img src="(?:{re.escape(p)}|{IMG}{base}-\d+\.webp)"([^>]*?)( alt=)', rf'<img src="{IMG}{base}-300.webp" srcset="{IMG}{base}-300.webp 300w, {IMG}{base}-600.webp 600w" sizes="150px"\1\2', h)
     h = re.sub(r'(<img src="assets/img/logo-lgvans-branco-300\.webp"[^>]*?)width="600" height="266"', r'\1width="300" height="133"', h)
     first = True
     def hero_attr(m):

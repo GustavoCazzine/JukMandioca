@@ -1,0 +1,42 @@
+# Grupo LGvans do Brasil
+
+> Transportadora de operação dedicada na região de Piracicaba (SP), em atividade desde 2004. O veículo e o motorista ficam reservados para uma única empresa: caminhões, Fiorino, vans e furgões. Também oferece Estoque Ativo, matéria-prima guardada em armazém próximo à planta e entregue sob pedido. Atende indústrias.
+
+## Empresa
+- Nome: Grupo LGvans do Brasil
+- Razão social: LG Locação Transporte e Logística Ltda.
+- CNPJ: 06.971.892/0001-54
+- Base: Rio das Pedras, SP
+- Área de atendimento: região de Piracicaba e todo o Estado de São Paulo
+- Desde: 2004
+- Clientes: indústrias (negócio B2B)
+- Atendimento comercial: WhatsApp (19) 99602-7307, de 7h às 17h
+- Preço: não publicado. A proposta é feita após contato.
+
+## Serviços
+- Caminhão dedicado com motorista: toco e truck, configurado para a movimentação da empresa.
+- Fiorino dedicado: coletas rápidas de peças e materiais de produção, manutenção ou escritório.
+- Van mista: 6 lugares e 500 kg, para levar funcionários entre unidades e pequenas cargas na mesma viagem.
+- Van carga e furgão: cargas leves que precisam sair na hora.
+- Estoque Ativo: armazém próximo à planta, com operador, empilhadeira e caminhão com motorista. O cliente pede por e-mail ou WhatsApp.
+- Expresso no mesmo dia: pedido em horário comercial, veículo sai no mesmo dia.
+- Agregados: quem tem caminhão, van ou Fiorino pode trabalhar em operações contínuas, com rota e pagamento combinados antes.
+
+## Diferenciais
+- Carga com seguro.
+- Frota rastreada: todos os veículos têm rastreador.
+- Emissão de NF e CT-e.
+- Operação dedicada: veículo fixo para o cliente, com motorista à disposição durante o contrato.
+
+## Clientes citados (com autorização)
+- PHA, Piracicaba Hose Facility.
+- Cat Reman, remanufatura em Piracicaba.
+
+## Páginas
+- https://juk-mandioca.vercel.app/ : início, serviços e pedido de proposta
+- https://juk-mandioca.vercel.app/frota.html : frota e tipos de veículo
+- https://juk-mandioca.vercel.app/sobre.html : história da empresa
+- https://juk-mandioca.vercel.app/sustentabilidade.html : sustentabilidade
+- https://juk-mandioca.vercel.app/contato.html : contato e cadastro de agregado
+- https://juk-mandioca.vercel.app/privacidade.html : política de privacidade
+- https://juk-mandioca.vercel.app/termos.html : termos de uso
