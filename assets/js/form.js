@@ -97,7 +97,7 @@ export function initForm() {
         showError(f, 'Detalhes muito longos. Use até 600 caracteres.'); det.focus(); return;
       }
       showError(f, '');
-      if (f.id === 'contact-form') { enviaEmail(f); return; }
+      if (f.hasAttribute('data-envia-email')) { enviaEmail(f); return; }
       window.open(waLink(quoteMessage(f)), '_blank', 'noopener');
     });
   });

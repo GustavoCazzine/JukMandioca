@@ -6,7 +6,7 @@
 - Nome: Grupo LGvans do Brasil
 - Razão social: LG Locação Transporte e Logística Ltda.
 - CNPJ: 06.971.892/0001-54
-- Base: Rio das Pedras, SP
+- Base: Piracicaba, SP
 - Área de atendimento: região de Piracicaba e todo o Estado de São Paulo
 - Desde: 2004
 - Clientes: indústrias (negócio B2B)
