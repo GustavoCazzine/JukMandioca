@@ -148,6 +148,7 @@ for page in glob.glob('*.html'):
     block = '\n    ' + '\n    '.join(pre + seo)
     if page == 'index.html':
         block += '\n    <script type="application/ld+json">' + json.dumps(JSONLD, ensure_ascii=False) + '</script>'
+    h = re.sub(r'\n\s*<link rel="preload" href="assets/fonts/[^>]*>', '', h)
     h = h.replace('<link rel="stylesheet" href="assets/css/site.min.css" />', '<link rel="stylesheet" href="assets/css/site.min.css" />' + block, 1)
     h = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" type="image/png" href="assets/img/favicon.png" />\n    <link rel="apple-touch-icon" href="assets/img/icon-192.png" />', h, count=1)
     h = re.sub(r'\n\s*<link rel="apple-touch-icon"[^>]*>(?=\n\s*<link rel="apple-touch-icon")', '', h)
