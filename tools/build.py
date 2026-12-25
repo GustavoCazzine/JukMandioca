@@ -4,7 +4,7 @@ import rcssmin
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-SITE = 'https://juk-mandioca.vercel.app'
+SITE = 'https://lgvans.com.br'
 IMG = 'assets/img/'
 WIDTHS = (480, 960, 1440)
 

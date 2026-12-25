@@ -16,4 +16,4 @@ Allow: /
 
 # Resumo da empresa para IA: /llms.txt
 
-Sitemap: https://juk-mandioca.vercel.app/sitemap.xml
+Sitemap: https://lgvans.com.br/sitemap.xml

@@ -34,10 +34,10 @@
 - Cat Reman, remanufatura em Piracicaba.
 
 ## Páginas
-- https://juk-mandioca.vercel.app/ : início, serviços e pedido de proposta
-- https://juk-mandioca.vercel.app/frota.html : frota e tipos de veículo
-- https://juk-mandioca.vercel.app/sobre.html : história da empresa
-- https://juk-mandioca.vercel.app/sustentabilidade.html : sustentabilidade
-- https://juk-mandioca.vercel.app/contato.html : contato e cadastro de agregado
-- https://juk-mandioca.vercel.app/privacidade.html : política de privacidade
-- https://juk-mandioca.vercel.app/termos.html : termos de uso
+- https://lgvans.com.br/ : início, serviços e pedido de proposta
+- https://lgvans.com.br/frota.html : frota e tipos de veículo
+- https://lgvans.com.br/sobre.html : história da empresa
+- https://lgvans.com.br/sustentabilidade.html : sustentabilidade
+- https://lgvans.com.br/contato.html : contato e cadastro de agregado
+- https://lgvans.com.br/privacidade.html : política de privacidade
+- https://lgvans.com.br/termos.html : termos de uso
