@@ -71,7 +71,18 @@ function mostraOk(f, msg) {
   box.hidden = false;
 }
 
+// Link "Pedir proposta" dos cards: /contato?servico=Van%20mista
+function preSelecionaServico() {
+  const servico = new URLSearchParams(location.search).get('servico');
+  if (!servico) return;
+  document.querySelectorAll('[data-quote-form] select').forEach(sel => {
+    const alvo = [...sel.options].find(o => o.text.toLowerCase().startsWith(servico.toLowerCase()));
+    if (alvo) sel.value = alvo.value;
+  });
+}
+
 export function initForm() {
+  preSelecionaServico();
   document.querySelectorAll('#cnpj').forEach(el => el.addEventListener('input', () => { el.value = formatCnpj(el.value); }));
   document.querySelectorAll('#telefone').forEach(el => el.addEventListener('input', () => { el.value = formatPhone(el.value); }));
 
