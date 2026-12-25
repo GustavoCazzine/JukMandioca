@@ -1,4 +1,4 @@
-export function initAnimations() {
+﻿export function initAnimations() {
   const targets = document.querySelectorAll('[data-observe]');
   if (!targets.length) return;
 
@@ -10,7 +10,7 @@ export function initAnimations() {
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0, rootMargin: '0px 0px 15% 0px' }
   );
 
   targets.forEach(el => {

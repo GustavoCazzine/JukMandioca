@@ -1,0 +1,138 @@
+/* polish.css — padrão visual final: botões, títulos, imagens, mapa e ajustes finais.
+   Carregado depois de lgvans.css (ver ordem em tools/build.py). */
+
+/* ─── Botões: um só padrão de altura, forma, tipo e espaçamento ─── */
+.btn-primary,
+.btn-dark,
+.pill-btn,
+.main-header .nav-cta {
+  min-height: 52px;
+  padding: .85rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  gap: .6rem;
+}
+
+/* Primário: amarelo com texto preto (ação principal de cada seção) */
+.btn-primary,
+.pill-btn,
+.final-cta .btn-dark,
+.main-header .nav-cta:hover {
+  background: var(--accent);
+  color: var(--color-black);
+  border: 2px solid var(--accent);
+}
+
+/* Secundário: contorno amarelo sobre fundo escuro (cabeçalho) */
+.main-header .nav-cta {
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--accent);
+}
+
+/* Escuro: formulários sobre fundo claro */
+.btn-dark {
+  background: var(--color-charcoal);
+  color: var(--color-white);
+  border: 2px solid var(--color-charcoal);
+}
+
+.btn-primary:hover,
+.btn-dark:hover,
+.pill-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.btn-dark:focus-visible,
+.pill-btn:focus-visible,
+.main-header .nav-cta:focus-visible {
+  outline: 3px solid var(--color-charcoal);
+  outline-offset: 3px;
+}
+
+.pill-btn .pill-ico,
+.final-cta .pill-btn .pill-ico {
+  width: 1.9rem;
+  height: 1.9rem;
+  background: var(--color-black);
+  color: var(--accent);
+}
+
+/* ─── Títulos de seção: mesmo estilo em todas as páginas ─── */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw + .6rem, 2.3rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--color-black);
+  margin: 0 0 1.25rem;
+  padding-bottom: .9rem;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  background: var(--accent);
+}
+
+/* ─── Imagens de páginas internas: sem corte visível no degradê ─── */
+.hero::before,
+.hero::after {
+  display: none;
+}
+.hero-internal {
+  position: relative;
+}
+.hero-internal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--accent);
+}
+
+/* ─── Mapa de contato: moldura com cantos e destaque amarelo ─── */
+.contact-panel .content-figure {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px var(--accent), 0 18px 40px rgba(0, 0, 0, .18);
+  margin-top: 1.25rem;
+}
+
+/* ─── Cabeçalho: logo maior no desktop ─── */
+.main-header .logo-img {
+  width: clamp(150px, 13vw, 190px);
+  height: auto;
+}
+
+/* ─── Rodapé: texto legível e e-mail sem estourar a tela ─── */
+.footer-legal p,
+.footer-legal a {
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .72);
+}
+.site-footer a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ─── Carrossel de serviços: setas longe do botão do WhatsApp ─── */
+@media (min-width: 900px) {
+  .pf-arrows {
+    margin-right: 4.5rem;
+  }
+}
