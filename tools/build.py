@@ -79,7 +79,7 @@ css = re.sub(r"url\('\.\./img/((?:lg|ai)-[\w-]+)\.jpg'\)", bg_webp, css)
 open('assets/css/site.min.css', 'w').write(rcssmin.cssmin(css))
 
 try:
-    subprocess.run(['npx', '--no-install', 'esbuild', 'assets/js/main.js', '--bundle', '--minify', '--format=iife',
+    subprocess.run(['esbuild', 'assets/js/main.js', '--bundle', '--minify', '--format=iife',
                     '--target=es2018', '--outfile=assets/js/site.min.js', '--log-level=warning'], check=True)
 except (FileNotFoundError, subprocess.CalledProcessError):
     print('aviso: esbuild indisponível; site.min.js mantido como está')

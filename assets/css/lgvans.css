@@ -11,6 +11,8 @@ h1, h2, h3 { font-family: var(--font-display); }
 .main-header .nav-cta:hover { background: var(--accent); color: var(--color-black); }
 .main-header .menu-toggle span { background: var(--color-white); }
 .logo-img { height: 56px; }
+/* Cabeçalho ocupa a largura da tela: logo encostada à esquerda, menu à direita */
+.main-header .header-inner { max-width: none; width: 100%; padding-inline: clamp(1rem, 3vw, 3rem); }
 @media (max-width: 900px) {
   .nav { background: var(--color-black); border-bottom: 3px solid var(--accent); }
 }

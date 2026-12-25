@@ -14,7 +14,7 @@ const formatPhone = v => {
     : d.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
 };
 
-const val = (f, n) => (f.elements[n]?.value || '').trim();
+const val = (f, n) => (f.elements[n]?.value || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim();
 const label = el => el.selectedOptions ? el.selectedOptions[0].text : el.value;
 
 function quoteMessage(f) {
@@ -49,6 +49,18 @@ export function initForm() {
       const cnpj = f.elements.cnpj;
       if (cnpj && cnpj.value && cnpj.value.replace(/\D/g, '').length !== 14) {
         showError(f, 'CNPJ incompleto. Confira os 14 números.'); cnpj.focus(); return;
+      }
+      const email = f.elements.email;
+      if (email && email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
+        showError(f, 'E-mail inválido. Confira o endereço.'); email.focus(); return;
+      }
+      const tel = f.elements.telefone;
+      if (tel && tel.value && ![10, 11].includes(tel.value.replace(/\D/g, '').length)) {
+        showError(f, 'Telefone incompleto. Informe o DDD e o número.'); tel.focus(); return;
+      }
+      const det = f.elements.detalhes;
+      if (det && det.value.length > 600) {
+        showError(f, 'Detalhes muito longos. Use até 600 caracteres.'); det.focus(); return;
       }
       showError(f, '');
       window.open(waLink(quoteMessage(f)), '_blank', 'noopener');
