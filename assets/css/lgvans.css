@@ -214,3 +214,5 @@ img { height: auto; }
 .ativo-steps li { align-content: start; padding: 1.6rem 1.3rem; }
 .ativo-steps li::before { font-size: 2.8rem; }
 .ativo-steps b { font-size: 1.45rem; }
+/* Mensagem de sucesso do formulário de contato */
+.form-ok { color: #0a6b2c; font-weight: 700; background: #eef9f1; border-left: 4px solid #0a6b2c; padding: .75rem 1rem; margin: 0 0 1rem; }

@@ -37,6 +37,40 @@ function showError(f, msg) {
   box.hidden = !msg;
 }
 
+// Envia o formulário de contato para enviar.php (e-mail comercial).
+// O botão fica bloqueado até a resposta, para evitar envios duplicados.
+async function enviaEmail(f) {
+  const botao = f.querySelector('button[type="submit"]');
+  if (botao) { botao.disabled = true; botao.dataset.texto = botao.textContent; botao.textContent = 'Enviando…'; }
+  try {
+    const resp = await fetch('enviar.php', { method: 'POST', body: new FormData(f) });
+    const dados = await resp.json().catch(() => ({ ok: false, msg: 'Resposta inesperada do servidor.' }));
+    if (dados.ok) {
+      f.reset();
+      showError(f, '');
+      mostraOk(f, dados.msg);
+    } else {
+      showError(f, dados.msg || 'Não foi possível enviar agora.');
+    }
+  } catch (err) {
+    showError(f, 'Sem conexão. Tente de novo ou chame pelo WhatsApp.');
+  } finally {
+    if (botao) { botao.disabled = false; botao.textContent = botao.dataset.texto; }
+  }
+}
+
+function mostraOk(f, msg) {
+  let box = f.querySelector('.form-ok');
+  if (!box) {
+    box = document.createElement('p');
+    box.className = 'form-ok';
+    box.setAttribute('role', 'status');
+    f.prepend(box);
+  }
+  box.textContent = msg;
+  box.hidden = false;
+}
+
 export function initForm() {
   document.querySelectorAll('#cnpj').forEach(el => el.addEventListener('input', () => { el.value = formatCnpj(el.value); }));
   document.querySelectorAll('#telefone').forEach(el => el.addEventListener('input', () => { el.value = formatPhone(el.value); }));
@@ -63,6 +97,7 @@ export function initForm() {
         showError(f, 'Detalhes muito longos. Use até 600 caracteres.'); det.focus(); return;
       }
       showError(f, '');
+      if (f.id === 'contact-form') { enviaEmail(f); return; }
       window.open(waLink(quoteMessage(f)), '_blank', 'noopener');
     });
   });

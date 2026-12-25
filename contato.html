@@ -143,9 +143,13 @@
                 <label for="detalhes">Como é a sua operação</label>
                 <textarea id="detalhes" name="detalhes" rows="3" placeholder="Ex.: abastecimento de linha 2 turnos, cerca de 20 pallets por dia"></textarea>
               </div>
+              <div class="form-group" style="position:absolute;left:-9999px" aria-hidden="true">
+                <label for="website">Não preencha este campo</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="form-group">
                 <button type="submit" class="btn-primary">
-                  <span>Enviar pelo WhatsApp</span>
+                  <span>Enviar pedido</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
@@ -165,6 +169,7 @@
           <p data-cfg="cnpj"></p>
         </address>
         <div>
+          <p>E-mail: <a data-cfg="email" href="#"></a></p>
           <p>WhatsApp: <a data-cfg="whatsapp-num" href="#" target="_blank" rel="noopener noreferrer"></a></p>
           <p data-cfg="endereco"></p>
           <p data-cfg="horario"></p>

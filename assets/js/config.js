@@ -2,7 +2,7 @@ export const EMPRESA = {
   nome: 'Grupo LGvans do Brasil',
   whatsapp: '5519996027307',
   telefone: '5519996027307',
-  email: '',
+  email: 'comercial@lgvans.com.br',
   cnpj: '06.971.892/0001-54',
   endereco: 'Região de Piracicaba – SP',
   horario: 'Atendimento das 7h às 17h',

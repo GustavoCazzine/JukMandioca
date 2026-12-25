@@ -106,7 +106,7 @@ JSONLD = {
     '@graph': [
         {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Grupo LGvans do Brasil', 'legalName': 'LG Locação Transporte e Logística Ltda.',
          'taxID': '06.971.892/0001-54', 'url': SITE + '/', 'logo': SITE + '/assets/img/logo-lgvans.png', 'foundingDate': '2004',
-         'contactPoint': {'@type': 'ContactPoint', 'telephone': '+55-19-99602-7307', 'contactType': 'sales', 'areaServed': 'BR-SP', 'availableLanguage': 'Portuguese'}},
+         'contactPoint': {'@type': 'ContactPoint', 'telephone': '+55-19-99602-7307', 'email': 'comercial@lgvans.com.br', 'contactType': 'sales', 'areaServed': 'BR-SP', 'availableLanguage': 'Portuguese'}},
         {'@type': 'LocalBusiness', '@id': SITE + '/#business', 'name': 'Grupo LGvans do Brasil', 'image': SITE + '/assets/img/og-cover.jpg',
          'url': SITE + '/', 'telephone': '+55-19-99602-7307', 'priceRange': '$$',
          'address': {'@type': 'PostalAddress', 'addressLocality': 'Rio das Pedras', 'addressRegion': 'SP', 'addressCountry': 'BR'},
