@@ -34,10 +34,11 @@
 - Cat Reman, remanufatura em Piracicaba.
 
 ## Páginas
-- https://lgvans.com.br/ : início, serviços e pedido de proposta
-- https://lgvans.com.br/frota.html : frota e tipos de veículo
-- https://lgvans.com.br/sobre.html : história da empresa
-- https://lgvans.com.br/sustentabilidade.html : sustentabilidade
-- https://lgvans.com.br/contato.html : contato e cadastro de agregado
-- https://lgvans.com.br/privacidade.html : política de privacidade
-- https://lgvans.com.br/termos.html : termos de uso
+- [Início](https://lgvans.com.br/): serviços e pedido de proposta
+- [Frota](https://lgvans.com.br/frota): frota e tipos de veículo
+- [Sobre](https://lgvans.com.br/sobre): história da empresa
+- [Sustentabilidade](https://lgvans.com.br/sustentabilidade): sustentabilidade
+- [Contato](https://lgvans.com.br/contato): contato e cadastro de agregado
+- [Privacidade](https://lgvans.com.br/privacidade): política de privacidade
+- [Termos](https://lgvans.com.br/termos): termos de uso
+- [Versão em Markdown](https://lgvans.com.br/index.md): resumo da página inicial
