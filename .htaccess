@@ -1,6 +1,9 @@
 Options -MultiViews
 RewriteEngine On
 
+# Arquivo de senha nunca pode ser baixado, mesmo se for criado aqui por engano
+RewriteRule ^smtp-senha - [F,L]
+
 # /index.html e /index viram /
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
