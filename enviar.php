@@ -86,8 +86,22 @@ $cabecalhos = "From: Site LGvans <" . DESTINO . ">\r\n"
             . "Content-Type: text/plain; charset=UTF-8\r\n"
             . "Content-Transfer-Encoding: 8bit";
 
+// A senha da caixa fica num arquivo FORA da pasta pública (um nível acima do site),
+// nunca no código nem no GitHub. Sem o arquivo, usa o envio simples do servidor.
+$arquivoSenha = dirname(__DIR__) . '/smtp-senha.txt';
+$enviado = false;
+if (is_readable($arquivoSenha)) {
+    require __DIR__ . '/smtp.php';
+    $erro = smtpEnvia('ssl://smtp.hostinger.com:465', DESTINO, trim((string)file_get_contents($arquivoSenha)),
+                      DESTINO, $assunto, $corpo, $campos['email']);
+    $enviado = $erro === '';
+    if (!$enviado) {
+        error_log('enviar.php: falha no envio autenticado, etapa ' . $erro);
+    }
+}
+
 // @ impede que avisos do servidor de e-mail quebrem a resposta em JSON.
-if (!@mail(DESTINO, $assunto, $corpo, $cabecalhos)) {
+if (!$enviado && !@mail(DESTINO, $assunto, $corpo, $cabecalhos)) {
     responde(500, 'Não foi possível enviar agora. Tente de novo em instantes.');
 }
 responde(200, 'Recebemos seu pedido. Respondemos pelo e-mail informado.');
