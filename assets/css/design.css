@@ -236,3 +236,33 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 
 .hero-internal .hero-content { width: min(100% - 2rem, var(--container-max)); max-width: none; margin-inline: auto; }
 @media (min-width: 901px) { .hs-content { padding-left: min(96px, max(0px, calc(112px - (100vw - var(--container-max)) / 2))); } }
+
+/* ═══ Ícones da marca: tudo inclinado como o "G" da logo, nada de ícone de biblioteca ═══ */
+:root {
+  --ico-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 5h5.5l6.5 7-6.5 7H2l6.5-7zM11.5 5H16l7 7-7 7h-4.5l6.5-7z'/%3E%3C/svg%3E");
+}
+.btn-primary svg, .btn-dark svg, .main-header .nav-cta svg, .pill-ico svg, .pf-arrows svg {
+  background: currentColor;
+  -webkit-mask: var(--ico-seta) center / contain no-repeat;
+  mask: var(--ico-seta) center / contain no-repeat;
+}
+.btn-primary svg > *, .btn-dark svg > *, .main-header .nav-cta svg > *, .pill-ico svg > *, .pf-arrows svg > * { display: none; }
+.main-header .nav-cta svg { color: var(--accent); }
+.main-header .nav-cta:hover svg { color: var(--color-black); }
+.pf-prev svg { transform: scaleX(-1); }
+
+/* menu: três faixas de velocidade que viram um X */
+.main-header .menu-toggle { position: relative; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.main-header .menu-toggle span { position: absolute; right: 8px; height: 5px; margin: 0; border-radius: 0; background: var(--color-white); transform: skewX(-32deg); transition: transform .28s cubic-bezier(.2,.7,.2,1), width .28s, top .28s, opacity .2s; }
+.main-header .menu-toggle span:nth-child(1) { top: 12px; width: 32px; }
+.main-header .menu-toggle span:nth-child(2) { top: 21.5px; width: 25px; background: var(--accent); }
+.main-header .menu-toggle span:nth-child(3) { top: 31px; width: 17px; }
+.main-header .menu-toggle:hover span { width: 32px; }
+.main-header .menu-toggle[aria-expanded="true"] span:nth-child(1) { top: 21.5px; width: 32px; transform: rotate(40deg); }
+.main-header .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; width: 0; }
+.main-header .menu-toggle[aria-expanded="true"] span:nth-child(3) { top: 21.5px; width: 32px; transform: rotate(-40deg); background: var(--accent); }
+
+/* perguntas frequentes: mais/menos em faixas inclinadas */
+.x-faq summary::after { content: ''; flex: none; align-self: center; width: 20px; height: 20px; background: currentColor; clip-path: polygon(44% 0, 70% 0, 64% 39%, 100% 39%, 96% 61%, 60% 61%, 56% 100%, 30% 100%, 36% 61%, 0 61%, 4% 39%, 40% 39%); }
+.x-faq details[open]:not(.fechando) summary::after { transform: rotate(45deg); }
+.x-trust svg { stroke: none; }
